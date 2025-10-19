@@ -1,0 +1,516 @@
+
+    :root {
+      --bg: #0a0f1a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --highlight: #2563eb;
+      --text: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1250px; margin: auto; padding: 20px; }
+
+    /* Navbar and rest */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+      position: sticky; top: 0; background: var(--bg); z-index: 100;
+      height: 100px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 20px; flex-wrap: nowrap; min-width: 0; font-size: 2rem; padding: 10px; }
+    .brand strong { white-space: nowrap; font-size: 1.5rem; }
+    .brand small { display: block; font-size: 0.8rem; color: var(--muted); }
+    .logo { width: 70px; height: 50px; background: linear-gradient(135deg, var(--accent), var(--highlight)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; }
+
+    nav { transition: max-height 0.3s ease; }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav a { padding: 8px 12px; border-radius: 8px; font-weight: 600; color: var(--muted); transition: 0.2s ease; }
+    nav a:hover { background: var(--accent); color: white; }
+
+    .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; position: absolute; right: 0; top: 30px; }
+    .bar { width: 28px; height: 3px; background-color: var(--text); border-radius: 2px;}
+
+    
+    
+   #projects ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+    /* Default: Stacked on small screens (using Flexbox) */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+/* Make the entire link fill the card and contain the content */
+.project-link {
+    display: block; /* Important: Change from flex to block for simple stacking on mobile */
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.project-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Image/Icon Styling for a prominent placement */
+.project-icon-box {
+    width: 100%;
+    height: auto; /* Allow height to adjust */
+    margin-bottom: 15px;
+    border-radius: 8px; /* Match card radius for aesthetics */
+    overflow: hidden;
+}
+
+.project-photo {
+    width: 100%; /* Image takes full width of its box */
+    height: 200px; /* Fixed height for consistent card size */
+    object-fit: cover; /* Ensures image fills the area without stretching */
+    display: block;
+}
+
+.project-title {
+    margin: 0 0 5px 0;
+    font-size: 1.2em;
+}
+
+.project-description {
+    margin: 0 0 10px 0;
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.project-tag {
+    /* Style the link tag to sit at the bottom */
+    display: inline-block;
+    font-weight: bold;
+    color: var(--accent);
+    padding: 5px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+}
+
+
+ 
+
+    @media (max-width: 900px) {
+       nav {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: black;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: none;
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+    }
+
+    .hero { display: grid; grid-template-columns: 1fr 400px; gap: 24px; margin-top: 40px; }
+    .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4      px 10px rgba(0,0,0,0.3); }
+    .intro h1 { font-size: 2rem; margin-bottom: 8px; }
+    .intro h2 { color: var(--accent); font-size: 1.2rem; margin-bottom: 16px; }
+    .intro p { color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { padding: 10px 16px; border-radius: 8px; font-weight: 600; transition: 0.2s ease; }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--highlight); }
+    .btn-outline { border: 1px solid var(--accent); color: var(--accent); }
+    .btn-outline:hover { background: var(--accent); color: white; }
+    .profile { text-align: center; }
+    /* .avatar { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--highlight)); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; color: white; margin: 0 auto 16px; } */
+    .avatar {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    
+    /* Image Display and Sizing */
+    background-image: url(img/my_pic.png);
+    background-size: cover;          /* <-- KEY: Scales the image to cover the entire container. It may crop the edges. */
+    background-position: center;     /* <-- KEY: Centers the focal point of the image within the container. */
+    background-repeat: no-repeat;    /* <-- Ensures the image doesn't tile if it's smaller than the container. */
+    
+    /* Layout and Content (retained, but only useful if you still put text on top) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* font-size: 40px; */
+    /* font-weight: 700; */
+    /* color: white; */
+    margin: 0 auto 16px; 
+}
+    .meta { color: var(--muted); font-size: 14px; }
+    section { margin-top: 40px; }
+    h3 { margin-bottom: 10px; font-size: 1.4rem; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 4px; }
+    .skills { margin-top: 16px; }
+    .skill { margin-bottom: 10px; }
+    .skill-name { display: flex; justify-content: space-between; font-weight: 600; }
+    .bar-fill { background: rgba(255,255,255,0.1); height: 10px; border-radius: 8px; overflow: hidden; margin-top: 5px; }
+    .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--highlight)); }
+    /* .projects ul { list-style: none; display: grid; gap: 10px; }
+    .project { background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; } */
+
+
+@media (min-width: 901px) {
+    #projects ul {
+        /* Switch from flex column to CSS Grid for a 3-column layout */
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* Creates three equal-width columns */
+        gap: 30px; /* Space between the grid items */
+    }
+    
+    /* Re-align content for the wider card */
+    .project-link {
+        height: 100%; /* Ensures all cards stretch to the same height */
+        display: flex;
+        flex-direction: column; /* Stack the elements vertically */
+        justify-content: flex-start; /* Aligns content to the top */
+    }
+    
+    /* The project photo remains prominent at the top */
+    .project-photo {
+        height: 150px; /* Adjust height for the smaller card width */
+    }
+
+    .project-details {
+        /* Ensures the text content has space */
+        flex-grow: 1; 
+        margin-bottom: 15px; 
+    }
+
+    .project-tag {
+        /* Ensures the tag always sticks to the bottom */
+        margin-top: auto; 
+    }
+
+}
+
+
+
+
+    form input, form textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: white; margin-bottom: 10px; }
+    footer { text-align: center; padding: 20px 0; color: var(--muted); font-size: 14px; margin-top: 40px; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .profile { margin-top: 20px; }
+    }
+
+
+
+
+
+/* --- Base Styling and Desktop Layout --- */
+#s-hero {
+    /* REMOVED: display: flex; align-items: center; justify-content: center; */
+    min-height: 100vh;
+    padding: 0; /* Remove padding as the image is the background */
+    position: relative;
+    overflow: hidden; /* Ensures image doesn't bleed */
+}
+
+.hero-bg {
+    /* KEY FIX: Use the image as a background property */
+    background-image: url(https://www.jadeglobal.com/sites/default/files/2021-07/top-hi-tech-trends-blog-banner-min.jpg); /* REPLACE PATH */
+    background-size: cover; /* Ensures image covers the full background */
+    background-position: center center; /* Centers the image */
+    background-repeat: no-repeat;
+    
+    /* Ensure content is centered inside the background container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Overlay for Text Legibility */
+.hero-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5%; /* Padding for the inner content */
+    max-width: 1200px;
+    margin: 0 auto;
+
+    /* Optional: Add a subtle linear gradient for better text contrast */
+    
+}
+
+
+.hero-content {
+    /* Content now takes up space within the centered overlay */
+    width: 100%; 
+    padding: 20px 0;
+    text-align: left;
+    z-index: 10;
+}
+
+.txt-name{
+    font-size: 4em;
+}
+.txt-role{
+  padding-top: 20px ;
+  font-size: 2em;
+}
+.btns-group{
+  padding-top: 40px ;
+  font-size: 1.2  em;
+}
+.btns-group a:hover { font-size: 1.3em;}
+
+/* Remove all styling related to the old hero-img-box and hero-img */
+.hero-img-box, .hero-img {
+    display: none !important;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* === Media Query for Small Devices (max-width: 768px) === */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    
+    .hero-bg {
+        /* On small screens, ensure the background focus is central */
+        background-image: url(img/pexels-pavel-danilyuk-5496464.jpg);
+        background-position: center top; 
+    }
+
+    .hero-overlay {
+        /* Adjust the gradient/overlay for mobile view */
+        /* background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.9) 100%); */
+        padding-top: 50px;
+        padding-bottom: 50px;
+        
+        /* Ensure the content is stacked and centered */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-content {
+        text-align: center; /* Center the text content */
+    }
+
+    .txt-name { font-size: 2.5em; }
+    .txt-role { font-size: 1.5em; }
+    
+    /* Button stacking */
+    .btns-group {
+        flex-direction: column; 
+        align-items: center;
+    }
+    .btns-group a:hover { font-size: 1.2em;}
+
+    .btn-s {
+        margin-left: 0;
+    }
+}
+
+
+
+
+
+/* contact page  */
+/* General styles */
+/* Dark theme contact section */
+.contact-section {
+  /* background-color: #0a0a0a; */
+  background: var(--bg);
+  color: #fff;
+  padding: 60px 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.contact-subtitle {
+  font-size: 1rem;
+  color: #aaa;
+  margin-bottom: 50px;
+}
+
+/* Contact cards */
+.contact-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 180px;
+  text-align: center;
+}
+
+.contact-icon {
+  background-color: #1a1a1a;
+  color: #ffb400;
+  font-size: 1.8rem;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.contact-card h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.contact-card p, .contact-card a {
+  font-size: 0.8rem;
+  color: #aaa;
+  text-decoration: none;
+}
+
+.contact-card a:hover {
+  color: #ffb400;
+}
+
+/* Contact action button */
+.contact-action {
+  margin-bottom: 40px;
+}
+
+.contact-action p {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.contact-button {
+  padding: 10px 25px;
+  background-color: #ffb400;
+  color: #0a0a0a;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.contact-button:hover {
+  background-color: #e6a500;
+}
+
+/* Social icons */
+.contact-social p {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.social-icons a {
+  background-color: #1a1a1a;
+  color: #ffb400;
+  padding: 10px 12px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, background 0.3s;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  transform: translateY(-3px);
+  background-color: #ffb400;
+  color: #0a0a0a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-cards {
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .contact-card {
+    width: 60%;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section h2 {
+    font-size: 2rem;
+  }
+
+  .contact-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .contact-button {
+    padding: 10px 20px;
+  }
+}
+
+
+
+
+.h-p2 strong{
+  font-weight: 10px;
+  color: white;
+  margin-right: 10px;
+}
